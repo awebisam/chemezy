@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chemezy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M12 3h8v9l8 15H4l8-15z' fill='%232f8fdc'/></svg>" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <main>
+      <section id="readout" aria-live="polite">
+        <h1 id="title">Pour two bottles into the beaker</h1>
+        <p id="equation"></p>
+        <p id="explanation"></p>
+      </section>
+      <div id="shelf"></div>
+      <button id="empty" type="button" hidden>Empty the beaker</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
