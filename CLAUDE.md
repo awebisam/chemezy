@@ -2,6 +2,21 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Rebuild in progress
+
+Chemezy is being rewritten as a 3D browser game with a Rust server, in small steps.
+
+- `server/`: Rust and axum. `chemistry.rs` holds the rules and knows nothing about HTTP; `main.rs` holds the routes.
+- `web/`: TypeScript and Three.js, built with Vite. `api.ts` mirrors the types in `chemistry.rs`, so change both together.
+- `learn/`: one lesson per step. The owner is learning Rust from this code, so keep each step small, prefer plain Rust over clever Rust, and add a lesson with each step.
+- `app/` and everything described below is the old Python version. Leave it alone; it is deleted once the new version replaces it.
+
+```bash
+npm install --prefix web && npm run build --prefix web && cargo run   # http://localhost:3000
+cargo test && cargo clippy
+npm run dev --prefix web   # live reload; needs `cargo run` in another terminal
+```
+
 ## Project Context and Architecture
 
 Chemezy is a gamified chemistry simulation platform that serves as "the source code of reality" for chemistry education. The backend combines AI-powered reaction prediction with real scientific data from PubChem and a comprehensive gamification system.

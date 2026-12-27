@@ -1,0 +1,73 @@
+:root {
+  --ink: #1d2b2a;
+  --ink-soft: #344643;
+  --wall: #b9ccc4;
+  --label: #fffdf6;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "Familjen Grotesk Variable", sans-serif;
+}
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+/* The page sits over the 3D scene, and only its buttons catch the mouse. */
+main { position: fixed; inset: 0; pointer-events: none; }
+
+#readout {
+  position: absolute;
+  top: clamp(1rem, 4vw, 2.5rem);
+  left: clamp(1rem, 4vw, 3rem);
+  width: min(23rem, calc(100% - 2rem));
+}
+h1 { font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; font-weight: 650; text-wrap: balance; }
+#equation { margin-top: 0.6rem; font-size: 1.05rem; font-weight: 600; }
+#explanation { margin-top: 0.4rem; color: var(--ink-soft); line-height: 1.45; }
+
+button { font: inherit; color: inherit; cursor: pointer; pointer-events: auto; border: 0; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: 0.55; }
+
+/* One button under each bottle. main.ts keeps them in place. */
+#shelf button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8.5rem;
+  padding: 0.45rem 0.4rem;
+  border-radius: 6px;
+  background: var(--label);
+  line-height: 1.2;
+}
+#shelf strong { display: block; font-size: 1.05rem; }
+#shelf span { font-size: 0.85rem; color: var(--ink-soft); }
+#shelf button:hover:enabled { background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+
+#empty {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--label);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  #shelf button { width: 6.3rem; }
+  #shelf span { font-size: 0.75rem; }
+}
+
+@media (max-width: 640px) {
+  #shelf button { width: 5.1rem; padding: 0.35rem 0.2rem; }
+  #shelf strong { font-size: 0.95rem; }
+  #shelf span { font-size: 0.72rem; }
+}
